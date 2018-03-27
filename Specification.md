@@ -19,11 +19,11 @@ Při vývoji chceme dbát na obecnost a otevřenost kódu. Ač je plugin koncipo
 
 Během předběžné analýzy jsme vytipovali tři moduly, ze kterých by se plugin měl skládat:
 
-[[Story Engine|Story-engine]]
+[Story Engine](https://github.com/halbich/AdventurePluginDev/wiki/Story-engine)
 
 Inventory Module
 
-[[Dialog Module|Dialog-Editor]]
+[Dialog Module](https://github.com/halbich/AdventurePluginDev/wiki/Dialog-Editor)
 
 Plugin plánujeme demonstrovat tím, že pomocí něj vytvoříme jednoduchou ukázkovou adventuru.
 ## Story Engine
