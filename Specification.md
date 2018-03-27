@@ -22,7 +22,7 @@ Během předběžné analýzy jsme vytipovali tři moduly, ze kterých by se plu
 
 Inventory Module
 
-[[Dialog Module|Dialog-Module]]
+[[Dialog Module|Dialog-Editor]]
 
 Plugin plánujeme demonstrovat tím, že pomocí něj vytvoříme jednoduchou ukázkovou adventuru.
 Story Engine
