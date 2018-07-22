@@ -19,7 +19,7 @@ pro jednoduchý dialog. Zelené vrcholy reprezentují něco, co říká hlavní 
 červené vrcholy reprezentují něco, co říká NPC. Fialkový vrchol je komentář a
 šedé vrcholy ovládají průběh dialogu.
 
-![Dialogue editor mockup](/Analysis/media/ec14f825e0004dc0859ffbb96e331cde.png)
+[[/Analysis/media/ec14f825e0004dc0859ffbb96e331cde.png|Dialogue editor mockup]]
 
 Upozorňujeme, že se jedná pouze po mockup, finální editor může vypadat zcela
 odlišně. Vrcholy jsou mnoha různých typů, ale mají dvě věci společné – každý
