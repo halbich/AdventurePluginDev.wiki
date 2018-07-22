@@ -1,0 +1,1 @@
+World settings - nastavení výchozích assetů pro adventuru - např. Hl asset story enginu.
