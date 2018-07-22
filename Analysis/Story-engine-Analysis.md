@@ -25,7 +25,7 @@ Quest editor
 Pro návrh questů vytvoříme grafický editor. Zde je mockup, který znázorňuje, jak
 si představujeme hlavní editační prostor questu:
 
-![](media/d081f6d1adbde1c9f701f4d16f13fa37.png)
+[[/Analysis/media/d081f6d1adbde1c9f701f4d16f13fa37.png|Quest editor mockup]]
 
 Quest reprezentujeme orientovaným grafem závislostí. Každý vrchol reprezentuje
 nějaký hráčův cíl, může být buď splněn, nebo nesplněn. Vrcholům budeme říkat
