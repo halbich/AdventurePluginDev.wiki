@@ -19,7 +19,7 @@ pro jednoduchý dialog. Zelené vrcholy reprezentují něco, co říká hlavní 
 červené vrcholy reprezentují něco, co říká NPC. Fialkový vrchol je komentář a
 šedé vrcholy ovládají průběh dialogu.
 
-[[/Analysis/media/ec14f825e0004dc0859ffbb96e331cde.png|Dialogue editor mockup]]
+[[/Analysis/media/ec14f825e0004dc0859ffbb96e331cde.png\|Dialogue editor mockup]]
 
 Upozorňujeme, že se jedná pouze po mockup, finální editor může vypadat zcela
 odlišně. Vrcholy jsou mnoha různých typů, ale mají dvě věci společné – každý
@@ -132,11 +132,23 @@ výstupní hranu Graf může obsahovat tyto typy vrcholů:
 -   Reset Player/NPC animation state – Vráti animační stav hráče či NPC na
     defaultní stav.
 
+-   Play Player/NPC animation – Přehraje jednou konkrétní animaci na dané
+    postavě. Vlastnosti:
+
+    -   Animation: Animace, co se má přehrát.
+
+    -   WaitForAnimationEnd: Boolean, default true. Pokud je true, při
+        vyhodnocování se přejde do dalšího vrcholu až po skončení animace, jinak
+        hned potom, co se spustí.
+
+-   Wait – Jako vlastnost má jeden float DurationSeconds. Při vyhodnocování se
+    počká specifikovanou dobu.
+
 Zřejmě jste si všimli, že zde nejsou definovány žádné složitější animační
 funkce. Pokud potřebujete uprostřed dialogu udělat něco složitějšího, v mockupu
-se například spustí rvačka s obchodníkem, musíte vyvolat nějakou událost,
-ukončit dialog a handling té události pak na konci toho všeho musí dialog zase
-pustit.
+se například spustí rvačka s obchodníkem, musíte vyvolat nějakou událost přes
+Story Engine, ukončit dialog a handling té události pak na konci toho všeho musí
+dialog zase pustit.
 
 Kromě těchto typů vrcholů je možno i definovat několik vlastností na samotném
 grafu, které se týkají všech vrcholů v tomto assetu:
