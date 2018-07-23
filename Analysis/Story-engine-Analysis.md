@@ -25,7 +25,7 @@ Quest editor
 Pro návrh questů vytvoříme grafický editor. Zde je mockup, který znázorňuje, jak
 si představujeme hlavní editační prostor questu:
 
-[[/Analysis/media/d081f6d1adbde1c9f701f4d16f13fa37.png|Quest editor mockup]]
+[[/Analysis/media/d081f6d1adbde1c9f701f4d16f13fa37.png\|Quest editor mockup]]
 
 Quest reprezentujeme orientovaným grafem závislostí. Každý vrchol reprezentuje
 nějaký hráčův cíl, může být buď splněn, nebo nesplněn. Vrcholům budeme říkat
@@ -47,25 +47,36 @@ jednou splněn už nikdy nemůže být nesplněn. Obsahuje tyto typy vrcholů:
 -   Komentářový vrchol – v mockupu fialový. Vždy true. Slouží k tomu, aby šli do
     grafu vkládat delší komentáře. Nemůže mít vstupní hrany.
 
--   OR vrchol – v mockupu světle šedy. Je splněn právě v případě, že alespoň
+-   OR vrchol – v mockupu světle šedý. Je splněn právě v případě, že alespoň
     jedna ze vstupních hran je splněna.
 
 -   END vrchol – v mockupu tmavě šedý. Existuje právě jeden, je v grafu
-    defaultně a nelze ho smazat. Jakmile jsou splněny všechny vrcholy vedouci do
+    defaultně a nelze ho smazat. Jakmile jsou splněny všechny vrcholy vedoucí do
     END vrcholu, je splněn i END Flag a s ním se považuje za splněný celý graf.
 
->   ´ Pro každý vrchol pak bude možné volitelně nadefinovat lokaci, ve které lze
->   quest splnit, ta se pak zobrazí ve vrcholu.
+Pro každý vrchol pak bude možné volitelně nadefinovat lokaci, ve které lze quest
+splnit, ta se pak zobrazí ve vrcholu.
 
 Na každém questu pak půjde nadefinovat libovolně mnoho proměnných. Pokud nebude
 vybrán žádný vrchol, v Properties půjde definovat proměnné stejně jako na
 blueprint objektech. Negarantujeme ovšem, že budou k dispozici všechny typy
-proměnných, garantujeme proměnné typu string, bool, int, float. Také půjde na
-grafu definovat vlastní události (EventDispatcher), znovu stejně, jako na
-blueprintech.
+proměnných, co jsou v blueprintech, garantujeme proměnné typu string, bool, int,
+float. Také půjde na grafu definovat vlastní události (EventDispatcher), znovu
+stejně, jako na blueprintech.
 
 Quest editor bude podporovat i validaci, ve které ověří, že žádný quest
 neobsahuje cykly.
+
+Při návrhu samotných questů je doporučeno, aby byly všechny questy nutné pro
+postup ve hře subquesty main questu. Nebo subquest subquestu main questu etc.
+Pokud to tak designer udělá, jednoduchým projitím grafu hlavního úkolu, jeho
+subquestů etc. Lze snadno zjistit, v jakém stavu hráč je a které všechny akce
+může hráč udělat pro postup ve hře, což může zjednodušit vývoj různých
+komponent, hlavně tedy hint systému.
+
+Quest editor bude rozšiřitelný hlavně tak, že bude možné přidávat vlastní typy
+vrcholů. Ty všechny by ale měly stále plnit podmínku, že jakmile jsou jednou
+pravdivé, jsou pravdivé navždy,
 
 Quest manager
 -------------
@@ -79,6 +90,10 @@ proměnných a vrcholů. Zároveň bude možné poslouchat události na questu, 
 uživatelem definované, tak ty, které se vygenerují automaticky – PropertyChanged
 event pro každou proměnnou a Flag a QuestCompleted event pro celý quest.
 
-Skrze Quest Manager pak bude možné získat i seznam všech splnitelných Flagů, tj
+Skrze Quest Manager pak bude možné získat i seznam všech splnitelných Flagů, tj.
 těch, jejichž vstupní hrany jsou splněné, ale které sami splněné nejsou. Také
 bude pro každý vrchol získat pravdivostní hodnotu všech vstupních hran.
+
+Je důležité zdůraznit, že Quest Manager nevynucuje závislosti v grafu vyznačené.
+Nastavení Flagu na true uspěje i v případě, že závislosti splněny nejsou –
+taková akce pouze v logovacím systému (TODO: Link na logger) vyvolá warning.
