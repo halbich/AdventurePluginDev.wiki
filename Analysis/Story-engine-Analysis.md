@@ -11,7 +11,8 @@ souhlasit s tím, co bychom jako quest označily v RPG hře. Pokud například
 v rámci kapitoly musí hráč splnit tři různé úkoly, měly být rozděleny do
 zvláštních questů jen a pouze tehdy, pokud se jejich plnění navzájem
 neovlivňuje. Tedy každý úkol lze plnit bez toho, aby hráč udělal cokoliv pro
-ostatní questy. V klasické adventuře očekáváme, že 1 quest = 1 kapitola.
+ostatní questy. V klasické adventuře očekáváme, že 1 quest = 1 kapitola, nicméně
+není to nutné.
 
 Ve questu jsou definovány všechny věci, co hráč musí udělat pro jeho splnění, a
 proměnné, které jsou k plnění questu potřebné. Nebude ovšem sám tato data měnit
@@ -96,4 +97,4 @@ bude pro každý vrchol získat pravdivostní hodnotu všech vstupních hran.
 
 Je důležité zdůraznit, že Quest Manager nevynucuje závislosti v grafu vyznačené.
 Nastavení Flagu na true uspěje i v případě, že závislosti splněny nejsou –
-taková akce pouze v logovacím systému (TODO: Link na logger) vyvolá warning.
+taková akce pouze vyvolá warning.
