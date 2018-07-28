@@ -5,6 +5,9 @@ Story engine je souhrnné označení pro nástroje sloužící pro tvorbu příb
 Základní stavební jednotkou tohoto enginu jsou takzvané questy. Každý quest ve
 hře bude reprezentován jedním data assetem typu QuestAsset.
 
+Quest
+-----
+
 Quest v kontextu našeho enginu označuje skupinu věcí, které hráč musí pro postup
 ve hře udělat, která je nezávislá na ostatních questech ve hře. Ale nemusí
 souhlasit s tím, co bychom jako quest označili v RPG hře. Pokud například
@@ -82,8 +85,8 @@ pravdivé, jsou pravdivé navždy,
 Quest manager
 -------------
 
-Pro práci s questy během runtime bude na hlavní GameInstance (TODO: Přidat
-odkaz) k dispozici třída Quest Manager. Přes tu bude možné získávat reference na
+Pro práci s questy během runtime bude na hlavní [GameInstance](../General-Analysis#game-instance)
+k dispozici třída Quest Manager. Přes tu bude možné získávat reference na
 konkrétní questy ve hře.
 
 Na questu bude možné získávat a pokud možno i měnit hodnoty jednotlivých

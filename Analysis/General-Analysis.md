@@ -31,7 +31,7 @@ Používání pluginu
 
 Plugin bude třeba nainstalovat stejně jako jakékoliv jiné pluginy do Unreal
 Engine. Neboť náš plugin pro používání vyžaduje různé věci, například aby hra
-používala naši GameInstance či aby existoval hlavní Quest (TODO: přidat linky),
+používala naši [GameInstance](../General-Analysis#game-instance) či aby existoval hlavní [Quest](../Story-engine-Analysis#quest),
 do projektu ho bude možné integrovat dvěma způsoby:
 
 -   Vytvořením nového projektu námi vytvořeného typu, který všechny tyto věci
