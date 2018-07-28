@@ -85,7 +85,7 @@ pravdivé, jsou pravdivé navždy,
 Quest manager
 -------------
 
-Pro práci s questy během runtime bude na hlavní [GameInstance](../General-Analysis#game-instance)
+Pro práci s questy během runtime bude na hlavní [GameInstance](General-Analysis#game-instance)
 k dispozici třída Quest Manager. Přes tu bude možné získávat reference na
 konkrétní questy ve hře.
 
