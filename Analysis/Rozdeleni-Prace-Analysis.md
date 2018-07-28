@@ -3,7 +3,7 @@ Rozdělení práce
 
 Na projektu je v plánu pracovat agilně, tedy rozdělovat práci do dvoutýdenních
 sprintů a každé dva týdny dělat sprint review a plánování dalšího sprintu.
-Očekáváme, že tasky budou vývojářům rozdělovány dle potřeby. Jednotlivý
+Očekáváme, že tasky budou vývojářům rozdělovány dle potřeby. Jednotliví
 programátoři budou mít na starosti různé aspekty vývoje pluginu:
 
 -   Pavel Halbich (MFF UK) – Programování runtime aspektů pluginu, hlavně
@@ -19,7 +19,7 @@ programátoři budou mít na starosti různé aspekty vývoje pluginu:
 
 To ovšem neznamená, že Pavel Halbich a Marek Polák budou každý dělat jen jednu
 část pluginu a že Matouš Kozma nebude programovat. Marek Polák a Pavel Halbich
-budou každý za svojí část zodpovědní, měli by mít přehled o tom, v jakém stavu
+budou každý za svoji část zodpovědní, měli by mít přehled o tom, v jakém stavu
 jejich část pluginu je. Očekává se také, že dané části budou více rozumět a
 v případě neshod o technickém aspektu implementace budou mít poslední slovo.
 Matouš Kozma bude programovat na té části, která bude mít v té době vyšší
@@ -47,8 +47,8 @@ navrhnutí milestonů:
 
 -   Konec 6. měsíce – Funkční požadavky splněny.
 
->   Během 7-8. měsíce pak bude probíhat uživatelské testování, ze kterého jistě
+>   Během 7.-8. měsíce pak bude probíhat uživatelské testování, ze kterého jistě
 >   vzniknou mnohé požadavky na změny, které budeme implementovat. Runtime bude
 >   připravovat ukázkový level.
 
->   9. měsíc bude probíhat ladění hry, editoru a příprava závěrečné dokumentace.
+>   9\. měsíc bude probíhat ladění hry, editoru a příprava závěrečné dokumentace.

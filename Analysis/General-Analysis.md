@@ -3,20 +3,20 @@ Adventure plugin – technická specifikace
 
 V tomto dokumentu představíme náš plugin a jaké funkcionality pro něj plánujeme.
 
-Nefunkční požadavky.
+Nefunkční požadavky
 --------------------
 
 Většina tohoto dokumentu se týká funkčních požadavků tohoto projektu. Nicméně
 máme tu i tři obecné nefunkční požadavky, které zde explicitně zmíníme.
 
 Prvním požadavkem je důraz na rozšiřitelnost – Počítáme s tím, že plugin budou
-vývojáři používat ke tvorbě vlastních her, které mohou nějaké specifické
+vývojáři používat ke tvorbě vlastních her, které mohou mít nějaké specifické
 potřeby. Proto by pro vývojáře mělo být co nejjednodušší náš plugin rozšiřovat.
 Počítáme s tím, že rozšiřování pluginu už budou dělat programátoři. Nicméně i
 pro ně by mělo být co nejjednodušší funkcionality tohoto pluginu lehce
 modifikovat.
 
-Druhým požadavkem je uživatelská přívetivost – Očekává se, že náš plugin budou
+Druhým požadavkem je uživatelská přívětivost – Očekává se, že náš plugin budou
 používat i neprogramátoři. Všechny funkcionality tohoto pluginu by měly být pro
 ně co nejvíce přístupné a pochopitelné.
 
@@ -31,11 +31,11 @@ Používání pluginu
 
 Plugin bude třeba nainstalovat stejně jako jakékoliv jiné pluginy do Unreal
 Engine. Neboť náš plugin pro používání vyžaduje různé věci, například aby hra
-používala naší GameInstance či aby existoval hlavní Quest (TODO: přidat linky),
+používala naši GameInstance či aby existoval hlavní Quest (TODO: přidat linky),
 do projektu ho bude možné integrovat dvěma způsoby:
 
 -   Vytvořením nového projektu námi vytvořeného typu, který všechny tyto věci
-    zajistí
+   zajistí
 
 -   Do toolbaru přidáme tlačítko Generate Adventure Plugin Files, které po
     kliknutí vygeneruje všechny potřebné soubory.

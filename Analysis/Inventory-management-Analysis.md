@@ -3,7 +3,7 @@ Item management
 
 V adventurách se většinou vyskytuje mnoho předmětů, které hráč může sbírat,
 prohlížet, používat a kombinovat s jinými předměty. Pro snadnější implementaci
-těchto práce s předměty náš plugin nabídne několik tříd.
+této práce s předměty náš plugin nabídne několik tříd.
 
 TODO: Zamyšlení – vyčlenit práci s kombinacemi jako separe třídu?
 
@@ -13,15 +13,15 @@ Inventory Registry
 InventoryRegistry bude typ data assetu, který bude obsahovat záznamy o
 předmětech ve hře. Může jich existovat více, například můžou být rozděleny podle
 kapitoly. Budou zde uloženy všechny informace, které jsou platné pro předmět bez
-ohledu na to, kde se zrovna nachází. V levé částí editoru bude seznam všech
+ohledu na to, kde se zrovna nachází. V levé části editoru bude seznam všech
 předmětů, které jsou v současné době zaregistrovány, tedy všech předmětů ve hře.
 A půjde v něm i nové předměty přidávat. Po vybrání předmětu se v pravé části
 obrazovky zobrazí detaily daného předmětu. Těmto datům říkáme Item Data. Každý
 předmět bude mít následující vlastnosti:
 
 -   Class – Blueprint třída, která řídí chování tohoto předmětu. Defaultně třída
-    definovaná ve World settings (TODO: LINK). Půjde snadno vygenerovat
-    podtřídu, která bude definovat vlastní chování (vlastní akce etc.).
+    definovaná ve World Settings (TODO: LINK). Půjde snadno vygenerovat
+    podtřídu, která bude definovat vlastní chování (vlastní akce atd.).
 
 -   Name – Lokalizovatelný string – název tohoto předmětu.
 
@@ -36,24 +36,24 @@ předmět bude mít následující vlastnosti:
     dělat.
 
 -   UseActionType – Má smysl pouze v případě, že Usable je true, defaultně nil.
-    Pokud je nil, bere se default s World Setting. Definuje akci, která je pro
+    Pokud je nil, bere se default z World Settings. Definuje akci, která je pro
     tento předmět ekvivalentem použití. Například normálně použití může být
-    jeden typ akce, ale pro mluvicí meč může být použití promluvení si s meče,
+    jeden typ akce, ale pro mluvící meč může být použití promluvení si s mečem,
     tedy jiný typ akce.
 
--   Category – Kategorie předmětu, například zbraň, kniha, mapa etc. Definovány
-    v rámci World Setting (odkaz), zde se vybírají všechny kategorie, které
+-   Category – Kategorie předmětu, například zbraň, kniha, mapa atd. Definovány
+    v rámci World Settings (odkaz), zde se vybírají všechny kategorie, které
     předmětu lze přiřadit.
 
 -   Combinations – seznam všech entit, se kterými lze předmět kombinovat. Pokud
     zde přidám nějakou kombinaci s nějakým dalším předmětem, zobrazí se tato
-    kombinace i u toho druhého předmětu. Tam jí ale nebude možné modifikovat,
+    kombinace i u toho druhého předmětu. Tam ji ale nebude možné modifikovat,
     jakákoliv modifikace musí proběhnout na tom předmětu, kde byla kombinace
     založena. Ke každé kombinaci půjde přiřadit jméno jako lokalizovatelný
     string. Kombinace nebudou jen s předměty – defaultně se v tomto seznamu
     budou zobrazovat i postavy a kategorie. Mělo by být snadné modifikovat kód
     tak, aby nabízel více možností kombinací. Příklad kombinace s kategorií -
-    například provázek může jít přeříznout libovolným předmět z kategorie
+    například provázek může jít přeříznout libovolným předmětem z kategorie
     ostrých předmětů. Kombinace lze přidávat pouze v případě, že je pro předmět
     vygenerována vlastní třída, v takovém případě automaticky do blueprintu
     přidá event, že daná kombinace byla spuštěna (TODO: Možná by bylo fajn mít i
@@ -62,11 +62,10 @@ předmět bude mít následující vlastnosti:
     definovat…). Každá kombinace ještě bude mít tyto argumenty
 
     -   CombinationName – Jméno akce, co se vykoná, defaultně nil. Například nůž
-
-        -   lano může mít název „Přeřiznout lano“
+		\+ lano může mít název „Přeříznout lano“
 
     -   CombinationActionType – Akce, co tato kombinace představuje. Například
-        Nůž + lano může být UseAction, zatímco Slovník + Postava může být
+        nůž + lano může být UseAction, zatímco slovník + postava může být
         TalkAction.
 
 -   InventoryIcon – ikona tohoto předmětu v inventáři.
@@ -81,13 +80,13 @@ GenericInventoryItem
 --------------------
 
 Na této třídě budou definovány všechny metody, které pak předměty mohou
-overridenout, aby daly předmětům vlastní chování. Vývojář jí bude moci
+overridenout, aby daly předmětům vlastní chování. Vývojář ji bude moci
 overridenout, udělat vlastní defaultní chování – která třída pak bude opravdu
 tou defaultní půjde zjistit ve World Settings (TODO: Odkaz). Bude mít zároveň
 referenci na Item Data daného předmětu v Inventory Registry. Jedná se o tyto
 metody:
 
--   GetName – vrátí název předmětu, defaultně vezme Name z Item Data,
+-   GetName – vrátí název předmětu, defaultně vezme Name z Item Data.
 
 -   ExamineAction – akce examine defaultně spustí ExamineDialogue z Item Data,
     ale třídy mohou implementovat i vlastní chování.
@@ -95,7 +94,7 @@ metody:
 -   UseAction – použití předmětu, žádné defaultní chování, třídy musí
     implementovat vlastní chování.
 
--   IsUsable – defaultně vráti hodnotu z Item Data. True znamená, že předmět lze
+-   IsUsable – defaultně vrátí hodnotu z Item Data. True znamená, že předmět lze
     použít.
 
 -   OnPickup – zavolá se, když postava předmět přidá do inventáře. Defaultně
@@ -108,7 +107,7 @@ metody:
 -   GetInventoryIcon – vrátí ikonu, která se má zobrazit v inventáři. Defaultně
     vrací InventoryIcon z Item Data
 
--   IsCombinableWith – Bere jeden argument, vrátí true, pokud je tento před
+-   IsCombinableWith – Bere jeden argument, vrátí true, pokud je tento předmět
     kombinovatelný s danou entitou.
 
 -   GetCombinationWith – Bere jeden argument, vrátí kombinaci s daným předmětem
@@ -119,11 +118,11 @@ Inventory management
 
 Inventář je označení pro všechny předměty, co právě herní postava vlastní.
 Většinou ho lze nějak zobrazit hráči, lze v něm vidět všechny posbírané předměty
-a lze je používat, prohlížet, manipulovat s nimi etc. Práce s ním během hry bude
-rozdělena na dvě částí – Inventory Manager, který bude mít umět pracovat s tím,
-které předměty v inventáři jsou, bude umět další předměty přidávat etc., a
+a lze je používat, prohlížet, manipulovat s nimi atd. Práce s ním během hry bude
+rozdělena na dvě části – Inventory Manager, který bude umět pracovat s tím,
+které předměty v inventáři jsou, bude umět další předměty přidávat atd., a
 Inventory Presenter, který bude inventář zobrazovat hráči a dovolí mu s předměty
-manipulovat. K oběma těmto třídám bude přístup skrze naší GameInstance (TODO:
+manipulovat. K oběma těmto třídám bude přístup skrze naši GameInstance (TODO:
 Link).
 
 ### Inventory Manager
@@ -137,7 +136,7 @@ podporovat serializaci během ukládání hry. Bude mít tyto metody:
 -   GetInventoryForPlayerCharacter – Vrátí třídu pro práci s inventářem dané
     postavy. Používá se, když existuje více herních postav.
 
-Samotný inventář bude representován třídou Inventory, která bude mít následující
+Samotný inventář bude reprezentován třídou Inventory, která bude mít následující
 metody:
 
 -   GetItems – vrátí seznam všech předmětů, které jsou v daném inventáři.
@@ -153,15 +152,15 @@ metody:
 
 Tato třída dokáže vizuálně zobrazit daný inventář. Bude se jednat o interface
 s dvěma metodami – ShowInventory (zobrazí daný inventář) a HideInventory (skryje
-daný inventář). V našem pluginu bude vzorová implementace, která bude
-následující fuknce:
+daný inventář). V našem pluginu bude vzorová implementace, která bude mít
+následující funkce:
 
 -   Zobrazení ikon všech předmětů v daném inventáři.
 
 -   Kombinování předmětů přetáhnutím ikony jednoho předmětu na další předmět.
 
 -   Zavolání UseAction po kliknutí, pokud má předmět IsUse na true, jinak
-    zavolání ExamineAction po kliknutí
+    zavolání ExamineAction po kliknutí.
 
 -   Update inventáře po přidání nebo odebrání předmětu.
 
@@ -179,7 +178,7 @@ si hry vytvoří vlastní. Implementace totiž jen musí za určitých podmínek
 metody ze třídy, ale ty podmínky jsou už příliš specifické – jinak se aktivují
 předměty ve 2D a 3D, v některé hře může být klik pravým tlačítkem prozkoumání a
 klik levým tlačítkem použití, v jiné hře může být první klik prozkoumání a druhý
-klik použití etc. Naše vzorová implementace bude pouze mít následující funkci:
+klik použití atd. Naše vzorová implementace bude pouze mít následující funkci:
 
 -   Po prvním kliknutí na předmět zavolá akci Examine, po druhém předmět přidá
     do inventáře a odebere ze scény.

@@ -21,20 +21,20 @@ pro jednoduchý dialog. Zelené vrcholy reprezentují něco, co říká hlavní 
 
 [[/Analysis/media/ec14f825e0004dc0859ffbb96e331cde.png\|Dialogue editor mockup]]
 
-Upozorňujeme, že se jedná pouze po mockup, finální editor může vypadat zcela
+Upozorňujeme, že se jedná pouze o mockup, finální editor může vypadat zcela
 odlišně. Vrcholy jsou mnoha různých typů, ale mají dvě věci společné – každý
-může obsahovat komentář pro podrobnější pospání toho, o co v textu jde (ve
+může obsahovat komentář pro podrobnější popsání toho, o co v textu jde (ve
 spodní části vrcholu, v příkladu je to text „Výhružka“ u druhé volby zleva) a
 může obsahovat název (v horní části vrcholu, v příkladu text „Main hub“ u výběru
 odpovědi). Pokud není řečeno, vrcholy mohou mít více vstupních a jen jednu
-výstupní hranu Graf může obsahovat tyto typy vrcholů:
+výstupní hranu. Graf může obsahovat tyto typy vrcholů:
 
 -   Main entry point – může být v grafu pouze jeden, nelze smazat, je v grafu
     standardně po vytvoření nového grafu. Nemůže mít vstupní hrany a má právě
     jednu výstupní. Reprezentuje místo, ve kterém dialog začne, pokud není
     specifikováno jinak
 
--   Entry pont – jako main entry point, ale není v grafu defaultně, může jich
+-   Entry point – jako main entry point, ale není v grafu defaultně, může jich
     být víc a musí mít jméno. Reprezentují další místa, ve kterých může dialog
     začít.
 
@@ -43,7 +43,7 @@ výstupní hranu Graf může obsahovat tyto typy vrcholů:
     vlastnosti pak mohou, ale nemusí být definovány:
 
     -   Animation state – Postava automaticky při dialogu změní animační stav na
-        jednu z defaultních mluvicích animací dané postavy. Touto vlastností lze
+        jednu z defaultních mluvících animací dané postavy. Touto vlastností lze
         specifikovat konkrétní animaci, která se má při dialogu pustit. Trvá
         pouze po dobu animace.
 
@@ -71,7 +71,7 @@ výstupní hranu Graf může obsahovat tyto typy vrcholů:
 
 -   Player line selection – Dává hráči možnost vybrat si, co jeho postava řekne.
     Může mít více vstupních i více výstupních hran. Vrcholům na výstupních
-    hranách říkáme potomci. Potomci jsou uspořádaní Každý tento potomek musí být
+    hranách říkáme potomci. Potomci jsou uspořádaní. Každý tento potomek musí být
     buď typu Player line, Player line option. nebo to musí být vrchol typu
     podmínka. Ta podmínka má pak stejná omezení na typ potomků, jako Player line
     selection. Při vyhodnocování tohoto vrcholu se pak prozkoumají všichni
@@ -86,19 +86,19 @@ výstupní hranu Graf může obsahovat tyto typy vrcholů:
 -   Increment/Decrement/AddConstant/MultiplyConstant/SubtractConstant/DivideConstant/Add/Multiply/Subtract/Divide
     Int/Float/ property – Pro každou operaci a každý typ je definován vlastní
     typ vrcholu. Jako proměnné umí využívat pouze proměnné z nějakého questu ve
-    storyenginu. Umi je nastavit na určitou hodnotu, inkrementovat,
+    Story enginu. Umí je nastavit na určitou hodnotu, inkrementovat,
     dekrementovat, dělat základní aritmetiku s konstantami a základní aritmetiku
-    s dalšími story engine proměnnými.
+    s dalšími Story engine proměnnými.
 
 -   Set Int/Float/Bool/String to Constant/Variable – Pro každý typ proměnné a
     pro Constant/Variable je definován vlastní typ vrcholu. Nastaví proměnnou ze
-    story enginu na danou hodnotu, buď konstantu, nebo na hodnotu jiné proměnné
-    ze story engine.
+    Story enginu na danou hodnotu, buď konstantu, nebo na hodnotu jiné proměnné
+    ze Story engine.
 
 -   Invert bool property – Nastaví bool proměnnou na true pokud byla false nebo
     na false, pokud byla true.
 
--   Set quest flag – Nastaví flag v nějakým story engine questu na true.
+-   Set quest flag – Nastaví flag v nějakým Story engine questu na true.
 
 -   Save state – uloží hru
 
@@ -109,7 +109,7 @@ výstupní hranu Graf může obsahovat tyto typy vrcholů:
 -   If property equal/less/greater than variable/constant or else – Budou
     existovat vrcholy pro každý typ proměnné a pro každou možnost
     z equal/less/greater than a pro porovnávání s konstantami a jinými
-    proměnnými. Pracuje pouze s proměnnými z nějakého story engine questu. Má
+    proměnnými. Pracuje pouze s proměnnými z nějakého Story engine questu. Má
     dvě výchozí hrany, jednu označenou jako true a jednu jako false.
 
 -   Once – Jako if podmínka. Měla by být true, dokud není poprvé skutečně
@@ -122,9 +122,9 @@ výstupní hranu Graf může obsahovat tyto typy vrcholů:
     může pořádně vysvětlit, co se v tuto chvíli děje. Mělo by to fungovat tak,
     že komentáře u vrcholů komentují jen ten vrchol, komentáře v Comment vrcholu
     komentují více věci, například kde se dialog odehrává, co dělá nějaká
-    složitější skupina aritmetických vrcholů etc.
+    složitější skupina aritmetických vrcholů atd.
 
--   Fire event. – vyvolá nějakou událost definovanou na nějakém Story engine
+-   Fire event – vyvolá nějakou událost definovanou na nějakém Story engine
     questu. Předpokládá se, že nějaký blueprint ji poté vyřeší,
 
 -   Set Player/NPC animation state – Změní animační stav buď hráče nebo NPC.
@@ -147,7 +147,7 @@ výstupní hranu Graf může obsahovat tyto typy vrcholů:
 Zřejmě jste si všimli, že zde nejsou definovány žádné složitější animační
 funkce. Pokud potřebujete uprostřed dialogu udělat něco složitějšího, v mockupu
 se například spustí rvačka s obchodníkem, musíte vyvolat nějakou událost přes
-Story Engine, ukončit dialog a handling té události pak na konci toho všeho musí
+Story engine, ukončit dialog a handling té události pak na konci toho všeho musí
 dialog zase pustit.
 
 Kromě těchto typů vrcholů je možno i definovat několik vlastností na samotném
@@ -157,21 +157,21 @@ grafu, které se týkají všech vrcholů v tomto assetu:
     v celém projektu jen jedna, použije se právě tato postava.
 
 -   NPC – Postava, se kterou hráč mluví. Pokud není definovaná, počítá se, že
-    v tomto souboru budou jen monology hlavní postavy
+    v tomto souboru budou jen monology hlavní postavy.
 
--   LabelsAreEntryPoints – Bool, defaultně false. Pokud je true, každý vrchol z
+-   LabelsAreEntryPoints – Bool, defaultně false. Pokud je true, každý vrchol s
     názvem je zároveň i entry pointem a dialog editor může začít dialog v tom
     daném bodě.
 
 -   ForceExplicitExitNodes – Bool, defaultně true. Pokud je true, graf by měl
-    vždy končit vrcholem typu Exit. Nesmí se dát jakýmkoliv způsobem do situace,
+    vždy končit vrcholem typu Exit. Nesmí se dát jakýmkoliv způsobem dostat do situace,
     že evaluace grafu skončila jinak než dojitím do Exit vrcholu.
 
 Graf také bude podporovat validaci. Validace projde celý graf, ověří, že všechny
 vrcholy jsou propojeny s nějakým entry pointem (či vrcholem s názvem, pokud
 LabelsAreEntryPoints je true), že se nejde dostat ven z grafu jinak než exit
-pointem, pokud ForceExplicitExitNodes je true, že jsou definováný všechny
-konstanty, které mají splněné a že jsou všechny reference stále validní.
+pointem, pokud ForceExplicitExitNodes je true, že jsou definovány všechny
+konstanty, které mají být splněné a že jsou všechny reference stále validní.
 
 Bude kladen důraz na to, aby případné rozšíření Dialogue Editoru o nové typy
 vrcholů bylo co nejjednodušší.
@@ -203,9 +203,9 @@ text či dát hráči na výběr, jaký text chce zobrazit.
 Dialogue Presenter bude mít na starosti zobrazení dialogu hráči. Bude podporovat
 2 hlavní metody:
 
--   ShowDialogueLine, metoda, co zobrazí část dialogu uživatel. Argumenty:
+-   ShowDialogueLine - metoda, co zobrazí část dialogu uživateli. Argumenty:
 
-    -   Dialogue Line Data: Strukltura, co obsahuje vše nutné ke spuštění části
+    -   Dialogue Line Data: Struktura, co obsahuje vše nutné ke spuštění části
         dialogu (TODO: K zamyšlení, měla by být definována přes template? Nebo
         by měla mít nějakou property void\* UserInfo? Bylo by fajn, aby vývojáři
         mohli posílat argumenty navíc):
@@ -215,23 +215,23 @@ Dialogue Presenter bude mít na starosti zobrazení dialogu hráči. Bude podpor
         -   Audio: Audio soubor, který se má pustit.
 
         -   Duration: Jak dlouho má být text na obrazovce, pokud bylo audio nil.
-            0 pro dialog, co sám od sebe nikdy neskončí
+            0 pro dialog, co sám od sebe nikdy neskončí.
 
         -   Skippable: Bool, pokud je true, uživatel má mít možnost text
             přeskočit.
 
     -   Callback: Zavolá se, když část dialogu z jakéhokoliv důvodu skončí.
 
--   ShowDialogueOptionSelection, metoda, co dá hráčovi možnost vybrat si, jak
+-   ShowDialogueOptionSelection - metoda, co dá hráči možnost vybrat si, jak
     pokračovat v dialogu. Argumenty:
 
-    -   Options: Uspořádané pole stringů, které definuje, v které možnosti a
+    -   Options: Uspořádané pole stringů, které definuje, které možnosti a
         v jakém pořadí uživatel má. (TODO: Znovu se zamyslet nad user defined
         daty, pro naše potřeby toto stačí, ale třeba v ME by bylo potřeba ještě
         předávat barvičky, jestli lze možnost vybrat a pozici na kole).
 
     -   Callback: Zavolá se, když si uživatel vybere, bere jeden argument, index
-        možnosti, co si hráč vybral
+        možnosti, co si hráč vybral.
 
 Součástí pluginu bude jednoduchá implementace, které při implementaci půjde
 navolit některé proměnné, například obrázek pozadí dialogue boxu, font, barvy
