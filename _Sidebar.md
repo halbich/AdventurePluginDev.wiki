@@ -1,0 +1,8 @@
+- [Specification](Specification)
+- [Analysis](General-Analysis)
+    - [Story Engine](Story-engine-Analysis)
+    - [Dialog Editor](Dialog-editor-Analysis)
+    - [Inventory management](Inventory-management-Analysis)
+    - [Runtime](Runtime-Analysis)
+    - [Nice-to-Have](Nice-to-have-Analysis)
+    - [Roadmap](Rozdeleni-Prace-Analysis)
