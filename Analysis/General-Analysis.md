@@ -48,8 +48,7 @@ především pak:
 
 -   Main Quest – Který z questu je ten hlavní.
 
--   Item categories – Seznam kategorií, které lze přidat předmětům (pro
-    kombinace)
+-   Item categories – Seznam kategorií, které lze přidat předmětům
 
 -   Inventory presenter – Typ třídy pro zobrazování předmětů.
 
