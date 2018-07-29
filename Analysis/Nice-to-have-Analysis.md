@@ -65,6 +65,20 @@ Dialog engine
 -   Invert bool property – Nastaví bool proměnnou na true, pokud byla false, nebo
     na false, pokud byla true.
 
+-   Set Player/NPC animation state – Změní animační stav hráče nebo NPC.
+
+-   Reset Player/NPC animation state – Vrátí animační stav hráče či NPC na
+    defaultní stav.
+
+-   Play Player/NPC animation – Přehraje jednou konkrétní animaci na dané
+    postavě. Vlastnosti:
+
+    -   Animation: Animace, co se má přehrát.
+
+    -   WaitForAnimationEnd: Boolean, default true. Pokud je true, při
+        vyhodnocování se přejde do dalšího vrcholu až po skončení animace, jinak
+        hned potom, co se spustí.
+
 Vlastní blueprint funkce
 ------------------------
 
