@@ -89,9 +89,7 @@ k dispozici třída Quest Manager, poskytující reference na
 konkrétní questy ve hře.
 
 Na questu bude možné získávat a pokud možno i měnit hodnoty jednotlivých
-proměnných a vrcholů. Zároveň bude možné poslouchat události na questu, a to jak ty
-uživatelem definované, tak ty, které se vygenerují automaticky – PropertyChanged
-event pro každou proměnnou a Flag a QuestCompleted event pro celý quest.
+proměnných a vrcholů. Zároveň bude možné poslouchat události na questu.
 
 Quest Manager pak bude poskytovat i seznam všech splnitelných Flagů, tj.
 těch, jejichž vstupní hrany jsou splněné, ale které samy splněné nejsou. Také
