@@ -121,10 +121,8 @@ grafu, které se týkají všech vrcholů v tomto assetu:
     v tomto souboru budou jen monology hlavní postavy.
 
 Graf také bude podporovat validaci. Validace ověří, že všechny
-vrcholy jsou propojeny s nějakým entry pointem (či vrcholem s názvem, pokud
-LabelsAreEntryPoints je true), že není možné dostat se z grafu ven jinak než exit
-pointem, pokud ForceExplicitExitNodes je true, že jsou definovány všechny
-konstanty, které mají být splněné a že jsou všechny reference stále validní.
+vrcholy jsou propojeny s nějakým entry pointem, že není možné dostat se z grafu ven jinak než exit
+pointem, a že jsou všechny reference stále validní.
 
 Bude kladen důraz na to, aby případné rozšíření Dialogue Editoru o nové typy
 vrcholů bylo co nejjednodušší.
