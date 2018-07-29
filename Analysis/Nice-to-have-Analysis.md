@@ -28,6 +28,9 @@ Story engine
 
 -   Comment boxy ala blueprinty
 
+-   Během validace ověřit constrainty.
+
+
 Dialog engine
 -------------
 
@@ -43,6 +46,8 @@ Dialog engine
 -   Filtr dialogů podle NPC/chapter (při volání z blueprintu)
 
 -   Ikonky u DialogueAsset podle ikon mluvících postav
+
+-   Během validace ověřit constrainty.
 
 Vlastní blueprint funkce
 ------------------------
