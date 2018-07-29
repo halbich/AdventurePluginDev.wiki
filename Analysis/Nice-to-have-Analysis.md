@@ -87,6 +87,14 @@ Dialog engine
         specifikovat konkrétní animaci, která se má při dialogu pustit. Trvá
         pouze po dobu animace.
 
+-   LabelsAreEntryPoints – Bool, defaultně false. Pokud je true, každý vrchol s
+    názvem je zároveň i entry pointem a dialog editor může spustit dialog v
+    daném bodě.
+
+-   ForceExplicitExitNodes – Bool, defaultně true. Pokud je true, graf by měl
+    vždy končit vrcholem typu Exit, neboli evaluace grafu nesmí nikdy skončit
+    jinak než vyhodnocením Exit vrcholu.
+
 
 Vlastní blueprint funkce
 ------------------------
