@@ -48,8 +48,6 @@ především pak:
 
 -   Main Quest – Který z questu je ten hlavní.
 
--   Item types – Seznam všech typů předmětů, které naše hra podporuje.
-
 -   Item categories – Seznam kategorií, které lze přidat předmětům (pro
     kombinace)
 
