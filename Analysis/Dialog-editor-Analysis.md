@@ -16,7 +16,7 @@ Dialogue Editor
 Dialogue editor bude podporovat grafický návrh dialogů v assetech typu DialogueGraph.
 V následujícím mockupu lze vidět příklad hotového grafu
 pro jednoduchý dialog. Zelené vrcholy reprezentují repliky hlavní postavy,
-červené vrcholy reprezentují repliky NPC. Fialkový vrchol je komentář a
+červené vrcholy reprezentují repliky NPC. Fialový vrchol je komentář a
 šedé vrcholy ovládají průběh dialogu.
 
 [[/Analysis/media/ec14f825e0004dc0859ffbb96e331cde.png\|Dialogue editor mockup]]
