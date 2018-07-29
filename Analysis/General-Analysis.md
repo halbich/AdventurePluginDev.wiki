@@ -51,9 +51,6 @@ především pak:
 -   Item categories – Seznam kategorií, které lze přidat předmětům (pro
     kombinace)
 
--   Default item base object – Typ třídy, od které budou defaultně dědit všechny
-    nové předměty.
-
 -   Inventory presenter – Typ třídy pro zobrazování předmětů.
 
 -   Dialogue presenter – Typ třídy pro zobrazování dialogů.
