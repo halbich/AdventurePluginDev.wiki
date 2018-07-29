@@ -79,6 +79,9 @@ Dialog engine
         vyhodnocování se přejde do dalšího vrcholu až po skončení animace, jinak
         hned potom, co se spustí.
 
+-   Wait – Jako vlastnost má jeden float DurationSeconds. Při vyhodnocování se
+    počká specifikovanou dobu.
+
 Vlastní blueprint funkce
 ------------------------
 
