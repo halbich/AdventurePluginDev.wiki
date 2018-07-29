@@ -176,5 +176,5 @@ Součástí pluginu bude jednoduchá implementace s možností konfigurace
 některých proměnných, například obrázku pozadí dialogue boxu, fontu, barvy
 pro dialogy hráče a NPC, a dalších snadno nastavitelných aspektů.
 Nicméně stejně předpokládáme, že vývojáři budou spíše využívat
-vlastní implementace této třídy a tuto generickou budou používat spíše jako
+vlastní implementace této třídy a tuto obecnou budou používat spíše jako
 referenci.
