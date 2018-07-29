@@ -112,9 +112,6 @@ výstupní hranu. Graf může obsahovat tyto typy vrcholů:
 -   Fire event – Vyvolá požadovanou událost definovanou na daném Story engine
     questu. Předpokládá se, že některý blueprint ji poté vyřeší.
 
--   Wait – Jako vlastnost má jeden float DurationSeconds. Při vyhodnocování se
-    počká specifikovanou dobu.
-
 Žádné složitější animační funkce nejsou definovány.
 Pokud je třeba uprostřed dialogu provést složitější akci (v mockupu
 se například spustí rvačka s obchodníkem), musí být vyvolána odpovídající událost přes
