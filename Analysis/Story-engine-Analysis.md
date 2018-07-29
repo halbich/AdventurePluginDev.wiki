@@ -8,7 +8,7 @@ hře bude reprezentován jedním data assetem typu QuestAsset.
 Quest
 -----
 
-Quest v kontextu našeho enginu označuje skupinu akcí, jež hráč musí pro postup
+Quest v kontextu našeho enginu označuje skupinu akcí a subquestů, jež hráč musí pro postup
 ve hře vykonat, která je nezávislá na ostatních questech ve hře. Nemusí však
 odpovídat tomu, co bychom za quest označili v RPG hře. Pokud například
 v rámci kapitoly musí hráč splnit tři různé úkoly, měly by být rozděleny do
