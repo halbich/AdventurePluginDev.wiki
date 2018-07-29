@@ -48,8 +48,7 @@ jednou splněn, už nikdy nemůže být nesplněn. Graf může obsahovat tyto ty
 -   Subquest vrchol – V mockupu tyrkysový. Odkazuje se na jiný quest. Tento Flag
     bude splněn v okamžik, kdy se splní cílový quest.
 
--   Komentářový vrchol – V mockupu fialový. Vždy true. Slouží k tomu, aby šly do
-    grafu vkládat delší komentáře. Nemůže mít vstupní hrany.
+-   Komentářový vrchol – V mockupu fialový. Je true v okamžik, kdy jsou všechny vstupní hrany true.
 
 -   OR vrchol – V mockupu světle šedý. Je splněn právě v případě, že alespoň
     jedna ze vstupních hran vede ze splněného vrcholu.
