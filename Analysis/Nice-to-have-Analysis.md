@@ -82,6 +82,12 @@ Dialog engine
 -   Wait – Jako vlastnost má jeden float DurationSeconds. Při vyhodnocování se
     počká specifikovanou dobu.
 
+-   Animation state – Postava automaticky při dialogu změní animační stav na
+        jednu z defaultních mluvicích animací dané postavy. Touto vlastností lze
+        specifikovat konkrétní animaci, která se má při dialogu pustit. Trvá
+        pouze po dobu animace.
+
+
 Vlastní blueprint funkce
 ------------------------
 
