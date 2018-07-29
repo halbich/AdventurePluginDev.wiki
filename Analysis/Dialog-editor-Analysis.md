@@ -112,20 +112,6 @@ výstupní hranu. Graf může obsahovat tyto typy vrcholů:
 -   Fire event – Vyvolá požadovanou událost definovanou na daném Story engine
     questu. Předpokládá se, že některý blueprint ji poté vyřeší.
 
--   Set Player/NPC animation state – Změní animační stav hráče nebo NPC.
-
--   Reset Player/NPC animation state – Vrátí animační stav hráče či NPC na
-    defaultní stav.
-
--   Play Player/NPC animation – Přehraje jednou konkrétní animaci na dané
-    postavě. Vlastnosti:
-
-    -   Animation: Animace, co se má přehrát.
-
-    -   WaitForAnimationEnd: Boolean, default true. Pokud je true, při
-        vyhodnocování se přejde do dalšího vrcholu až po skončení animace, jinak
-        hned potom, co se spustí.
-
 -   Wait – Jako vlastnost má jeden float DurationSeconds. Při vyhodnocování se
     počká specifikovanou dobu.
 
