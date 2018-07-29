@@ -112,7 +112,6 @@ výstupní hranu. Graf může obsahovat tyto typy vrcholů:
 -   Fire event – Vyvolá požadovanou událost definovanou na daném Story engine
     questu. Předpokládá se, že některý blueprint ji poté vyřeší.
 
-Žádné složitější animační funkce nejsou definovány.
 Pokud je třeba uprostřed dialogu provést složitější akci (v mockupu
 se například spustí rvačka s obchodníkem), musí být vyvolána odpovídající událost přes
 Story engine, ukončen dialog a handling této události na jejím konci musí
