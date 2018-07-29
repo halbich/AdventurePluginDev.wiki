@@ -83,20 +83,6 @@ výstupní hranu. Graf může obsahovat tyto typy vrcholů:
     může říct. Tento vrchol může mít také definovaný fallback, což je vrchol,
     který se má vyhodnotit, pokud se nenajde žádný platný potomek.
 
--   Increment/Decrement/AddConstant/MultiplyConstant/SubtractConstant/DivideConstant/Add/Multiply/Subtract/Divide
-    Int/ property – Pro každou operaci a každý typ je definován vlastní
-    typ vrcholu. Jako proměnné umí využívat pouze proměnné z nějakého questu ve
-    Story enginu. Umí je nastavit na určitou hodnotu, inkrementovat,
-    dekrementovat, dělat základní aritmetiku s konstantami a dalšími Story engine proměnnými.
-
--   Set Int/Bool/String to Constant/Variable – Pro každý typ proměnné a
-    pro Constant/Variable je definován vlastní typ vrcholu. Nastaví proměnnou ze
-    Story enginu na danou hodnotu, buď konstantu, nebo na hodnotu jiné proměnné
-    ze Story engine.
-
--   Invert bool property – Nastaví bool proměnnou na true, pokud byla false, nebo
-    na false, pokud byla true.
-
 -   Set quest flag – Nastaví flag nějakého Story engine questu na true.
 
 -   Save state – Uloží hru.
