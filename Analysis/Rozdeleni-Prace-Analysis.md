@@ -38,8 +38,7 @@ navrhnutí milestonů:
 -   Konec 2. měsíce – Technická specifikace hotova.
 
 -   Konec 4. měsíce – Základní funkcionalita hotova. Plugin nemusí být
-    uživatelsky přívětivý, nemusí být zprovozněny animační systémy a jiné
-    nice-to-have věci. Musí ale být možné vytvořit quest ve quest editoru, musí
+    uživatelsky přívětivý. Musí ale být možné vytvořit quest ve quest editoru, musí
     jít vytvořit jednoduché větvící se dialogy (zatím pouze pomocí výběru
     možnosti, ne pomocí podmínek), musí být možné sbírat a používat předměty,
     ale nemusí fungovat kombinace. Musí být možné číst a zapisovat proměnné do
