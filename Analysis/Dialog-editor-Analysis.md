@@ -41,12 +41,6 @@ výstupní hranu. Graf může obsahovat tyto typy vrcholů:
 -   Player line – reprezentuje repliku hlavní postavy. Je barevně odlišen od
     ostatních komponent. Musí obsahovat lokalizovatelný text. Následující
     vlastnosti pak mohou, ale nemusí být definovány:
-
-    -   Animation state – Postava automaticky při dialogu změní animační stav na
-        jednu z defaultních mluvicích animací dané postavy. Touto vlastností lze
-        specifikovat konkrétní animaci, která se má při dialogu pustit. Trvá
-        pouze po dobu animace.
-
     -   Sound – Reference na namluvený text postavy. V rámci tohoto projektu
         negarantujeme podporu lokalizace zvukových assetů.
 
