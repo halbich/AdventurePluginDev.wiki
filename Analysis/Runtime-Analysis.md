@@ -8,9 +8,6 @@ k pluginu. Také je třeba říct, že mnoho funkcionalit lze využít jen pomo
 Manager tříd popsaných v pluginu. Následující funkce náš runtime musí
 implementovat a nejsou popsány nikde výše:
 
--   Jednoduchý animační systém – postavám bude možné nadefinovat několik
-    animačních stavů a bude možné mezi nimi přepínat.
-
 -   Předmět na obrazovce – Musí být možné předmět na obrazovce prozkoumat
     klikem. Druhým klikem postava k předmětu dojde a vezme ho.
 
