@@ -51,6 +51,20 @@ Dialog engine
 
 -   Během validace ověřit constrainty.
 
+-   Increment/Decrement/AddConstant/MultiplyConstant/SubtractConstant/DivideConstant/Add/Multiply/Subtract/Divide
+    Int/ property – Pro každou operaci a každý typ je definován vlastní
+    typ vrcholu. Jako proměnné umí využívat pouze proměnné z nějakého questu ve
+    Story enginu. Umí je nastavit na určitou hodnotu, inkrementovat,
+    dekrementovat, dělat základní aritmetiku s konstantami a dalšími Story engine proměnnými.
+
+-   Set Int/Bool/String to Constant/Variable – Pro každý typ proměnné a
+    pro Constant/Variable je definován vlastní typ vrcholu. Nastaví proměnnou ze
+    Story enginu na danou hodnotu, buď konstantu, nebo na hodnotu jiné proměnné
+    ze Story engine.
+
+-   Invert bool property – Nastaví bool proměnnou na true, pokud byla false, nebo
+    na false, pokud byla true.
+
 Vlastní blueprint funkce
 ------------------------
 
