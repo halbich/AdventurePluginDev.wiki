@@ -58,3 +58,9 @@ Debugging
 
 -   Automatická tvorba screenshotů v debug modu – čas od času a při důležitých
     událostech – jejich projitím pak půjde jednoduše zjistit,
+
+
+Inventory
+--------
+
+- Možnost pro zákazníka udělat vlastní implementaci Nodu (třeba na dialog), udělat si, co potřebuje upravit a my bychom to pak zobrazili v editoru v kontextové nabídce a assety by pak mohly používat uživatelsky specifikované nody
