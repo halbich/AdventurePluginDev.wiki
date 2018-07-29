@@ -135,19 +135,7 @@ Blueprint skripty pak budou moci spustit
 dialogy přes Dialogue Controller. Vyberou DialogueGraph, který se má pustit, entry
 point, ze kterého se má začít, a zbytek už obstará Dialogue Controller.
 
-Dialogue Controller se dělí na dvě základní části: Dialogue Executor,
-který bude procházet graf, a Dialogue Presenter, který bude dialogy zobrazovat
-hráči.
-
-### Dialogue Executor
-
-Dialogue Executor bude mít na starosti průchod DialogueGraph assetu. Začne ve
-specifikovaném Entry pointu (nebo v Main entry pointu, pokud Entry point nebyl
-zadán) a po hranách bude procházet graf. Funkce jednotlivých vrcholů byla
-popsána v popisu Dialogue Editoru. Dialogue Executor bude napsán obecně, aby
-bylo rozšíření o nové typy vrcholů co nejjednodušší. Dialogue Executor pak bude
-na Dialogue Presenteru volat příslušné metody, když bude potřeba zobrazit nějaký
-text či dát hráči na výběr, jaký text chce zobrazit.
+Dialogue Controller přes metody assetu začne procházet DialogueGraph a bude volat příslušné metody DialoguePresenteru, které text a případný výběr možností nabídne hráčí.
 
 ### Dialogue Presenter
 
