@@ -120,14 +120,6 @@ grafu, které se týkají všech vrcholů v tomto assetu:
 -   NPC – Postava, se kterou hráč mluví. Pokud není definovaná, předpokládá se, že
     v tomto souboru budou jen monology hlavní postavy.
 
--   LabelsAreEntryPoints – Bool, defaultně false. Pokud je true, každý vrchol s
-    názvem je zároveň i entry pointem a dialog editor může spustit dialog v
-    daném bodě.
-
--   ForceExplicitExitNodes – Bool, defaultně true. Pokud je true, graf by měl
-    vždy končit vrcholem typu Exit, neboli evaluace grafu nesmí nikdy skončit
-    jinak než vyhodnocením Exit vrcholu.
-
 Graf také bude podporovat validaci. Validace ověří, že všechny
 vrcholy jsou propojeny s nějakým entry pointem (či vrcholem s názvem, pokud
 LabelsAreEntryPoints je true), že není možné dostat se z grafu ven jinak než exit
