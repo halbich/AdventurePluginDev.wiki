@@ -29,6 +29,8 @@ Story engine
 -   Comment boxy ala blueprinty
 
 -   Během validace ověřit constrainty.
+-   Poslocuhat události, a to jak ty uživatelem definované, tak ty, které se vygenerují automaticky – PropertyChanged
+event pro každou proměnnou a Flag a QuestCompleted event pro celý quest.
 
 
 Dialog engine
