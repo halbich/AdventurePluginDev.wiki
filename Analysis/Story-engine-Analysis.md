@@ -62,8 +62,7 @@ splnit, a ta se pak zobrazí ve vrcholu.
 Na každém questu bude možné nadefinovat libovolný počet proměnných. Pokud nebude
 vybrán žádný vrchol, v Properties půjde definovat proměnné stejně jako na
 blueprint objektech. Negarantujeme ovšem, že budou k dispozici všechny typy
-proměnných, co jsou v blueprintech, garantujeme proměnné typu string, bool, int,
-float. Půjde též, stejně jako na blueprintech, definovat vlastní události
+proměnných, co jsou v blueprintech, garantujeme proměnné typu string, bool, int. Půjde též, stejně jako na blueprintech, definovat vlastní události
 (EventDispatcher).
 
 Quest editor bude podporovat i validaci, ve které ověří, že žádný quest
