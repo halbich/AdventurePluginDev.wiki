@@ -85,7 +85,7 @@ výstupní hranu. Graf může obsahovat tyto typy vrcholů:
 
 -   Exit – Explicitně ukončí dialog.
 
--   If property equal/less/greater than variable/constant or else – Budou
+-   If property equal/less/greater than /constant or else – Budou
     existovat vrcholy pro každý typ proměnné a pro každou možnost
     z equal/less/greater than a pro porovnávání s konstantami a jinými
     proměnnými. Pracuje pouze s proměnnými z nějakého Story engine questu. Má
@@ -100,8 +100,7 @@ výstupní hranu. Graf může obsahovat tyto typy vrcholů:
 -   Comment – Barevně odlišena od ostatních vrcholů, nemá žádnou funkci,
     pouze dovysvětluje, co se v tuto chvíli děje. Mělo by to fungovat tak,
     že komentáře u vrcholů komentují jen ten vrchol, komentáře v Comment vrcholu
-    komentují více věci, například kde se dialog odehrává, co dělá nějaká
-    složitější skupina aritmetických vrcholů atd.
+    komentují více věci, například kde se dialog odehrává.
 
 -   Fire event – Vyvolá požadovanou událost definovanou na daném Story engine
     questu. Předpokládá se, že některý blueprint ji poté vyřeší.
@@ -145,9 +144,7 @@ Dialogue Presenter bude mít na starosti zobrazení dialogu hráči. To zajistí
 -   ShowDialogueLine - metoda, která zobrazí část dialogu uživateli. Argumenty:
 
     -   Dialogue Line Data: Struktura, co obsahuje vše nutné ke spuštění části
-        dialogu (TODO: K zamyšlení, měla by být definována přes template? Nebo
-        by měla mít nějakou property void\* UserInfo? Bylo by fajn, aby vývojáři
-        mohli posílat argumenty navíc):
+        dialogu:
 
         -   Text: Text, který se má zobrazit hráči.
 
