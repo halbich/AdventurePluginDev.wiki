@@ -8,18 +8,18 @@ hře bude reprezentován jedním data assetem typu QuestAsset.
 Quest
 -----
 
-Quest v kontextu našeho enginu označuje skupinu akcí a subquestů, jež hráč musí pro postup
-ve hře vykonat, která je nezávislá na ostatních questech ve hře. Nemusí však
-odpovídat tomu, co bychom za quest označili v RPG hře. Pokud například
-v rámci kapitoly musí hráč splnit tři různé úkoly, měly by být rozděleny do
-zvláštních questů jen a pouze tehdy, pokud se jejich plnění navzájem
-neovlivňuje, neboli každý úkol lze plnit bez toho, aby hráč udělal cokoliv v rámci
-ostatních questů. V klasické adventuře očekáváme, že jeden quest odpovídá jedné
-kapitole, nicméně není to podmínkou.
+Quest v kontextu našeho enginu označuje skupinu akcí a subquestů, jež hráč musí
+pro postup ve hře vykonat, která je nezávislá na ostatních questech ve hře.
+Nemusí však odpovídat tomu, co bychom za quest označili v RPG hře. Pokud
+například v rámci kapitoly musí hráč splnit tři různé úkoly, měly by být
+rozděleny do zvláštních questů jen a pouze tehdy, pokud se jejich plnění
+navzájem neovlivňuje, neboli každý úkol lze plnit bez toho, aby hráč udělal
+cokoliv v rámci ostatních questů. V klasické adventuře očekáváme, že jeden quest
+odpovídá jedné kapitole, nicméně není to podmínkou.
 
-V questu jsou definovány všechny akce, které hráč musí udělat pro jeho splnění, a
-proměnné, které jsou k plnění questu potřebné. Hráč však sám nebude tato data měnit
-– to je zodpovědnost herních skriptů.
+V questu jsou definovány všechny akce, které hráč musí udělat pro jeho splnění,
+a proměnné, které jsou k plnění questu potřebné. Hráč však sám nebude tato data
+měnit – to je zodpovědnost herních skriptů.
 
 Vždy bude ve hře právě jeden main quest, který bude aktivní po celou dobu hry.
 
@@ -32,10 +32,11 @@ si představujeme hlavní editační prostor questu:
 [[/Analysis/media/d081f6d1adbde1c9f701f4d16f13fa37.png\|Quest editor mockup]]
 
 Quest reprezentujeme orientovaným grafem závislostí. Každý vrchol představuje
-nějaký hráčův cíl, který může být buď splněn, nebo nesplněn. Vrcholům budeme říkat
-Flag. Pokud vede z vrcholu A hrana do vrcholu B, znamená to, že A musí být splněno
-předtím, než je splněno B. Pro usnadnění počítáme s tím, že vrchol, který je
-jednou splněn, už nikdy nemůže být nesplněn. Graf může obsahovat tyto typy vrcholů:
+nějaký hráčův cíl, který může být buď splněn, nebo nesplněn. Vrcholům budeme
+říkat Flag. Pokud vede z vrcholu A hrana do vrcholu B, znamená to, že A musí být
+splněno předtím, než je splněno B. Pro usnadnění počítáme s tím, že vrchol,
+který je jednou splněn, už nikdy nemůže být nesplněn. Graf může obsahovat tyto
+typy vrcholů:
 
 -   Simple Flag vrchol – V mockupu je žlutý. Reprezentuje bool proměnnou, která
     je zpočátku false. Na true ji může nastavit jakýkoliv skript. Na false
@@ -48,10 +49,8 @@ jednou splněn, už nikdy nemůže být nesplněn. Graf může obsahovat tyto ty
 -   Subquest vrchol – V mockupu tyrkysový. Odkazuje se na jiný quest. Tento Flag
     bude splněn v okamžik, kdy se splní cílový quest.
 
--   Komentářový vrchol – V mockupu fialový. Je true v okamžik, kdy jsou všechny vstupní hrany true.
-
--   OR vrchol – V mockupu světle šedý. Je splněn právě v případě, že alespoň
-    jedna ze vstupních hran vede ze splněného vrcholu.
+-   Komentářový vrchol – V mockupu fialový. Je true v okamžik, kdy jsou všechny
+    vstupní hrany true.
 
 -   END vrchol – V mockupu tmavě šedý. Existuje právě jeden, je v grafu
     defaultně a nelze ho smazat. Jakmile jsou splněny všechny vrcholy vedoucí do
@@ -74,26 +73,26 @@ Při návrhu samotných questů je doporučeno, aby byly všechny questy nutné 
 postup ve hře subquesty main questu (nebo subquest subquestu main questu atd.).
 Pokud to tak designer udělá, jednoduchým projitím grafu hlavního úkolu, jeho
 subquestů atd. lze snadno zjistit, v jakém stavu hráč je a které všechny akce
-může udělat pro postup ve hře, což může zjednodušit vývoj různých
-komponent, hlavně tedy hint systému.
+může udělat pro postup ve hře, což může zjednodušit vývoj různých komponent,
+hlavně tedy hint systému.
 
-Quest editor bude rozšiřitelný hlavně o nové, vlastní typy
-vrcholů. Všechny by však měly stále plnit podmínku, že jakmile jsou jednou
-splněné, jsou splněné navždy.
+Quest editor bude rozšiřitelný hlavně o nové, vlastní typy vrcholů. Všechny by
+však měly stále plnit podmínku, že jakmile jsou jednou splněné, jsou splněné
+navždy.
 
 Quest Manager
 -------------
 
-Pro práci s questy během runtime bude na hlavní [GameInstance](General-Analysis#game-instance)
-k dispozici třída Quest Manager, poskytující reference na
-konkrétní questy ve hře.
+Pro práci s questy během runtime bude na hlavní
+[GameInstance](General-Analysis#game-instance) k dispozici třída Quest Manager,
+poskytující reference na konkrétní questy ve hře.
 
 Na questu bude možné získávat a pokud možno i měnit hodnoty jednotlivých
 proměnných a vrcholů. Zároveň bude možné poslouchat události na questu.
 
-Quest Manager pak bude poskytovat i seznam všech splnitelných Flagů, tj.
-těch, jejichž vstupní hrany jsou splněné, ale které samy splněné nejsou. Také
-bude pro každý vrchol možné získat pravdivostní hodnotu všech vstupních hran.
+Quest Manager pak bude poskytovat i seznam všech splnitelných Flagů, tj. těch,
+jejichž vstupní hrany jsou splněné, ale které samy splněné nejsou. Také bude pro
+každý vrchol možné získat pravdivostní hodnotu všech vstupních hran.
 
 Je důležité zdůraznit, že Quest Manager nevynucuje závislosti v grafu vyznačené.
 Nastavení Flagu na true uspěje i v případě, že závislosti splněny nejsou –
