@@ -5,23 +5,13 @@ V adventurách se většinou vyskytuje mnoho předmětů, které hráč může 
 prohlížet, používat a kombinovat s jinými předměty. Pro snadnější implementaci
 této práce s předměty náš plugin nabídne několik tříd.
 
-TODO: Zamyšlení – vyčlenit práci s kombinacemi jako separe třídu?
+AdventureGameItem
+-----------------
 
-Inventory Registry
-------------------
-
-InventoryRegistry bude typ data assetu, který bude obsahovat záznamy o
-předmětech ve hře. Může jich existovat více, například můžou být rozděleny podle
-kapitoly. Budou zde uloženy všechny informace, které jsou platné pro předmět bez
-ohledu na to, kde se zrovna nachází. V levé části editoru bude seznam všech
-předmětů, které jsou v současné době zaregistrovány, tedy všech předmětů ve hře.
-A půjde v něm i nové předměty přidávat. Po vybrání předmětu se v pravé části
-obrazovky zobrazí detaily daného předmětu. Těmto datům říkáme Item Data. Každý
-předmět bude mít následující vlastnosti:
-
--   Class – Blueprint třída, která řídí chování tohoto předmětu. Defaultně třída
-    definovaná ve World Settings (TODO: LINK). Půjde snadno vygenerovat
-    podtřídu, která bude definovat vlastní chování (vlastní akce atd.).
+Každý předmět bude reprezentován jedním blueprintem, který bude dědit od třídy
+AdventureGameItem. Na něm budou definovány vlastnosti toho předmětu, ale nebudou
+na něm informace o tom, kde je na scéně, jak je na scéně reprezentován etc.
+Konkrétně na něm budou tyto metody vlastnosti:
 
 -   Name – Lokalizovatelný string – název tohoto předmětu.
 
@@ -32,6 +22,9 @@ předmět bude mít následující vlastnosti:
 -   IsExaminable – Pokud je true, tento předmět lze prozkoumat a má na něm smysl
     volat akci Examine.
 
+-   Examine – Defaultní implementace spustí ExamineDialogue, ale bude možné toto
+    chování overridenout.
+
 -   IsUsable – Pokud je true, předmět lze použít sám o sobě, Use akce má něco
     dělat.
 
@@ -41,32 +34,33 @@ předmět bude mít následující vlastnosti:
     jeden typ akce, ale pro mluvící meč může být použití promluvení si s mečem,
     tedy jiný typ akce.
 
--   Category – Kategorie předmětu, například zbraň, kniha, mapa atd. Definovány
-    v rámci World Settings (odkaz), zde se vybírají všechny kategorie, které
-    předmětu lze přiřadit.
+-   UseActionName – Lokalizovatelný string, název Use akce, defaultně nil.
 
--   Combinations – seznam všech entit, se kterými lze předmět kombinovat. Pokud
-    zde přidám nějakou kombinaci s nějakým dalším předmětem, zobrazí se tato
-    kombinace i u toho druhého předmětu. Tam ji ale nebude možné modifikovat,
-    jakákoliv modifikace musí proběhnout na tom předmětu, kde byla kombinace
-    založena. Ke každé kombinaci půjde přiřadit jméno jako lokalizovatelný
-    string. Kombinace nebudou jen s předměty – defaultně se v tomto seznamu
-    budou zobrazovat i postavy a kategorie. Mělo by být snadné modifikovat kód
-    tak, aby nabízel více možností kombinací. Příklad kombinace s kategorií -
-    například provázek může jít přeříznout libovolným předmětem z kategorie
-    ostrých předmětů. Kombinace lze přidávat pouze v případě, že je pro předmět
-    vygenerována vlastní třída, v takovém případě automaticky do blueprintu
-    přidá event, že daná kombinace byla spuštěna (TODO: Možná by bylo fajn mít i
-    možnost vytvořit i kombinace kategorií – třeba kategorie zvíře + zbraň udělá
-    hlášku o týrání zvířat – a kombinace kategorií s postavami. Vymyslet, kde je
-    definovat…). Každá kombinace ještě bude mít tyto argumenty
+-   Use – Use akce tohoto předmětu – Defaultně nedělá nic, pokud je IsUsable
+    true, bude potřeba vytvořit vlastní implementaci.
+
+-   Categories – Kategorie předmětu, například zbraň, kniha, mapa atd.
+    Definovány v rámci World Settings (odkaz), zde se vybírají všechny
+    kategorie, které předmětu lze přiřadit.
+
+-   Combinations – seznam všech předmětů, se kterými lze předmět kombinovat.
+    Pokud zde přidám nějakou kombinaci s nějakým dalším předmětem, zobrazí se
+    tato kombinace i u toho druhého předmětu. Tam ji ale nebude možné
+    modifikovat, jakákoliv modifikace musí proběhnout na tom předmětu, kde byla
+    kombinace založena. Každá kombinace bude mít tyto argumenty
 
     -   CombinationName – Jméno akce, co se vykoná, defaultně nil. Například nůž
-		\+ lano může mít název „Přeříznout lano“
+        + lano může mít název „Přeříznout lano“
 
     -   CombinationActionType – Akce, co tato kombinace představuje. Například
-        nůž + lano může být UseAction, zatímco slovník + postava může být
+        nůž + lano může být UseAction, zatímco slovník + mluvicí meč může být
         TalkAction.
+
+    -   Combine – akce, co se má provést při této kombinaci. Defaultně nil, je
+        třeba vytvořit vlasntí implementaci.
+
+-   GetCombinationWithItem – Jako argument bere další předmět, vrátí kombinaci,
+    pokud existuje, nebo nil, pokud neexistuje.
 
 -   InventoryIcon – ikona tohoto předmětu v inventáři.
 
@@ -75,43 +69,6 @@ předmět bude mít následující vlastnosti:
 
 -   OnRemoved – Event Dispatcher, který se vykoná, když je tento předmět z
     inventáře odebrán.
-
-GenericInventoryItem
---------------------
-
-Na této třídě budou definovány všechny metody, které pak předměty mohou
-overridenout, aby daly předmětům vlastní chování. Vývojář ji bude moci
-overridenout, udělat vlastní defaultní chování – která třída pak bude opravdu
-tou defaultní půjde zjistit ve World Settings (TODO: Odkaz). Bude mít zároveň
-referenci na Item Data daného předmětu v Inventory Registry. Jedná se o tyto
-metody:
-
--   GetName – vrátí název předmětu, defaultně vezme Name z Item Data.
-
--   ExamineAction – akce examine defaultně spustí ExamineDialogue z Item Data,
-    ale třídy mohou implementovat i vlastní chování.
-
--   UseAction – použití předmětu, žádné defaultní chování, třídy musí
-    implementovat vlastní chování.
-
--   IsUsable – defaultně vrátí hodnotu z Item Data. True znamená, že předmět lze
-    použít.
-
--   OnPickup – zavolá se, když postava předmět přidá do inventáře. Defaultně
-    žádné chování.
-
--   OnClick – zavolá se, když uživatel klikne na předmět. Default: Pokud nemá
-    předmět isUsable, zavolá se DescriptionAction. Pokud má isUsable, zavolá se
-    UseAction.
-
--   GetInventoryIcon – vrátí ikonu, která se má zobrazit v inventáři. Defaultně
-    vrací InventoryIcon z Item Data
-
--   IsCombinableWith – Bere jeden argument, vrátí true, pokud je tento předmět
-    kombinovatelný s danou entitou.
-
--   GetCombinationWith – Bere jeden argument, vrátí kombinaci s daným předmětem
-    nebo nil.
 
 Inventory management
 --------------------
@@ -174,11 +131,12 @@ Použití předmětu na scéně
 Předměty na scéně musí umět s výše definovanými daty o předmětech pracovat.
 Neboť ovšem tato práce s předměty už je velice specifická pro danou hru, bude
 k dispozici jednoduchá implementace pro rychlé prototypování, ale očekáváme, že
-si hry vytvoří vlastní. Implementace totiž jen musí za určitých podmínek volat
-metody ze třídy, ale ty podmínky jsou už příliš specifické – jinak se aktivují
-předměty ve 2D a 3D, v některé hře může být klik pravým tlačítkem prozkoumání a
-klik levým tlačítkem použití, v jiné hře může být první klik prozkoumání a druhý
-klik použití atd. Naše vzorová implementace bude pouze mít následující funkci:
+si vývojáři vytvoří vlastní. Implementace totiž jen musí za určitých podmínek
+volat metody z příslušné AdventureGameItem třídy, ale ty podmínky jsou už příliš
+specifické – jinak se aktivují předměty ve 2D a 3D, v některé hře může být klik
+pravým tlačítkem prozkoumání a klik levým tlačítkem použití, v jiné hře může být
+první klik prozkoumání a druhý klik použití atd. Naše vzorová implementace bude
+pouze mít následující funkci:
 
 -   Po prvním kliknutí na předmět zavolá akci Examine, po druhém předmět přidá
     do inventáře a odebere ze scény.

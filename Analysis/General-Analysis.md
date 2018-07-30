@@ -51,6 +51,12 @@ adventuru, především pak:
 
 -   Item categories – Seznam kategorií, které lze přidat předmětům
 
+-   Item action types – seznam všech akcí, které mohou předměty ve hře
+    podporovat.
+
+-   Default item use action type – Akce, která se bere jako defaultní akce
+    použití když není nastavena jiná.
+
 -   Inventory presenter – Typ třídy pro zobrazování předmětů.
 
 -   Dialogue presenter – Typ třídy pro zobrazování dialogů.
