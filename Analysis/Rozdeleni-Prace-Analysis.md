@@ -46,8 +46,8 @@ navrhnutí milestonů:
 
 -   Konec 6. měsíce – Funkční požadavky splněny.
 
->   Během 7.-8. měsíce pak bude probíhat uživatelské testování, ze kterého jistě
->   vzniknou mnohé požadavky na změny, které budeme implementovat. Runtime bude
->   připravovat ukázkový level.
+Během 7.-8. měsíce pak bude probíhat uživatelské testování, ze kterého jistě
+vzniknou mnohé požadavky na změny, které budeme implementovat. Runtime bude
+připravovat ukázkový level.
 
->   9\. měsíc bude probíhat ladění hry, editoru a příprava závěrečné dokumentace.
+9\. měsíc bude probíhat ladění hry, editoru a příprava závěrečné dokumentace.
