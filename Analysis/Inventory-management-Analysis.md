@@ -50,10 +50,10 @@ Konkrétně na něm budou tyto metody vlastnosti:
     kombinace založena. Každá kombinace bude mít tyto argumenty
 
     -   CombinationName – Jméno akce, co se vykoná, defaultně nil. Například nůž
-        + lano může mít název „Přeříznout lano“
+        a lano může mít název „Přeříznout lano“
 
     -   CombinationActionType – Akce, co tato kombinace představuje. Například
-        nůž + lano může být UseAction, zatímco slovník + mluvicí meč může být
+        nůž + lano může být UseAction, zatímco slovník a mluvicí meč může být
         TalkAction.
 
     -   Combine – akce, co se má provést při této kombinaci. Defaultně nil, je
