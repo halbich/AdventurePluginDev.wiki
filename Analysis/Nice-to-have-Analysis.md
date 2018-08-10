@@ -33,7 +33,9 @@ Story engine
 
 -   Během validace ověřit constrainty.
 -   Poslocuhat události, a to jak ty uživatelem definované, tak ty, které se vygenerují automaticky – PropertyChanged
-event pro každou proměnnou a Flag a QuestCompleted event pro celý quest.
+event pro každou proměnnou a Flag a QuestCompleted event pro celý quest. 
+Quest editor bude podporovat i validaci, ve které ověří, že žádný quest neobsahuje cykly.
+
 
 
 Dialog engine
