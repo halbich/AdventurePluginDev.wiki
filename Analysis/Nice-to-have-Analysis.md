@@ -16,6 +16,9 @@ Item management
 
 -   Item action types – když se používá předmět, může použití znamenat různě věci, např. použití mluvícího meče je ve skutečnosti mluvení, použití knihy je čtení. Zde je definován seznam všech typů akcí, co lze dělat.
 
+- UseActionType – Má smysl pouze v případě, že Usable je true, defaultně nil. Pokud je nil, bere se default z World Settings. Definuje akci, která je pro tento předmět ekvivalentem použití. Například normálně použití může být jeden typ akce, ale pro mluvící meč může být použití promluvení si s mečem, tedy jiný typ akce.
+
+
 
 Story engine
 ------------
