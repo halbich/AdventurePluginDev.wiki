@@ -99,6 +99,7 @@ Dialog engine
 -   ForceExplicitExitNodes – Bool, defaultně true. Pokud je true, graf by měl
     vždy končit vrcholem typu Exit, neboli evaluace grafu nesmí nikdy skončit
     jinak než vyhodnocením Exit vrcholu.
+-   Graf také bude podporovat validaci. Validace ověří, že všechny vrcholy jsou propojeny s nějakým entry pointem, že není možné dostat se z grafu ven jinak než exit pointem, a že jsou všechny reference stále validní.
 
 
 Vlastní blueprint funkce
