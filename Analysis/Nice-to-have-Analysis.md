@@ -14,6 +14,9 @@ Item management
     kruhu ala Life Is Strange nebo Curse of the Monkey Island, spíš k
     prototypování.
 
+-   Item action types – když se používá předmět, může použití znamenat různě věci, např. použití mluvícího meče je ve skutečnosti mluvení, použití knihy je čtení. Zde je definován seznam všech typů akcí, co lze dělat.
+
+
 Story engine
 ------------
 
